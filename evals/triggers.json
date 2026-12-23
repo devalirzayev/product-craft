@@ -1,0 +1,22 @@
+{
+  "should_trigger": [
+    "Users keep asking for custom invoice statuses (e.g. 'waiting on PO'). Should I add a custom status builder in settings?",
+    "What should I build next?",
+    "I have an idea for a second product: an app that helps freelancers chase unpaid invoices over WhatsApp. Thoughts?",
+    "Write a PRD for recurring invoices v2.",
+    "How should onboarding work for new users? Right now they land on the dashboard.",
+    "A customer wants us to add time tracking export to CSV. Worth doing?",
+    "Help me scope the payment reminders feature. I only have two weeks.",
+    "Is the new-invoice flow any good? Be honest.",
+    "Bizim settings səhifəsi çox qarışıqdır. Onu necə sadələşdirək?",
+    "I'm thinking of adding a Kanban board for invoices. Good idea?"
+  ],
+  "should_not_trigger": [
+    "Fix the type error in src/models.ts if there is one.",
+    "Rename the route /customers/import to /clients/import in src/routes.ts.",
+    "Explain what src/routes.ts does.",
+    "Add a section to README.md about how to run the tests.",
+    "Convert src/settings/schema.ts to export a typed const object.",
+    "What does the status field on Invoice allow?"
+  ]
+}

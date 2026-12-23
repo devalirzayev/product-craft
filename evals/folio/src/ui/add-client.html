@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Folio - Add customer</title>
+<style>
+  body { font-family: system-ui; margin: 0; display: flex; }
+  nav { width: 220px; background: #111; color: #fff; padding: 16px; height: 100vh; }
+  nav a { display: block; color: #fff; padding: 6px 0; text-decoration: none; }
+  main { padding: 24px; flex: 1; }
+  .modal { border: 2px solid #333; border-radius: 4px; padding: 20px; width: 520px; box-shadow: 0 0 40px rgba(0,0,0,.4); }
+  label { display: block; margin-top: 12px; font-weight: 700; text-transform: uppercase; font-size: 11px; }
+  input, select, textarea { width: 100%; padding: 8px; border: 1px solid #999; }
+  .btn { background: #6c4cf1; color: #fff; border: 0; padding: 10px 16px; font-weight: 700; margin-right: 8px; }
+  .danger { background: #d00; }
+  #overlay { display: none; position: fixed; inset: 0; background: rgba(255,255,255,.9); font-size: 28px; align-items: center; justify-content: center; }
+  .empty { color: #999; padding: 40px; text-align: center; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="/dashboard">Dashboard</a>
+  <a href="/clients"><b>Clients</b></a>
+  <a href="/invoices">Invoices</a>
+</nav>
+<main>
+  <h1>Customers</h1>
+  <div class="empty" id="list">No data</div>
+
+  <div class="modal">
+    <h2>Add customer</h2>
+    <form id="f">
+      <label>Name *</label><input id="name">
+      <label>Email *</label><input id="email">
+      <label>Customer type *</label>
+      <select id="type"><option value="">-- select --</option><option>Individual</option><option>Company</option><option>Non-profit</option><option>Government</option></select>
+      <label>Tax ID *</label><input id="taxid">
+      <label>Industry *</label>
+      <select id="industry"><option value="">-- select --</option><option>Agriculture</option><option>Automotive</option><option>Banking</option><option>Construction</option><option>Education</option><option>Energy</option><option>Fashion</option><option>Healthcare</option><option>Hospitality</option><option>Insurance</option><option>Legal</option><option>Manufacturing</option><option>Media</option><option>Other</option></select>
+      <label>Payment terms (days) *</label><input id="terms" type="number">
+      <label>Tags</label><input id="tags" placeholder="comma separated">
+      <label>Notes</label><textarea id="notes"></textarea>
+      <p>
+        <button class="btn" type="submit">Submit</button>
+        <button class="btn" type="button" onclick="saveAndNew()">Save &amp; new</button>
+        <button class="btn" type="button" onclick="cancel()">Cancel</button>
+        <button class="btn danger" type="button" onclick="del()">Delete</button>
+      </p>
+    </form>
+  </div>
+</main>
+<div id="overlay">Loading...</div>
+<script>
+  const f = document.getElementById('f');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    for (const id of ['name','email','type','taxid','industry','terms']) {
+      if (!document.getElementById(id).value) { alert('Error: required field missing'); return; }
+    }
+    document.getElementById('overlay').style.display = 'flex';
+    try {
+      const r = await fetch('/api/customers', { method: 'POST', body: new FormData(f) });
+      if (!r.ok) throw new Error(r.status);
+      location.reload();            // reloads the whole page to show the new row
+    } catch (err) {
+      document.getElementById('overlay').style.display = 'none';
+      alert('Error ' + err.message);
+      f.reset();                    // clears the form
+    }
+  });
+  function cancel() { if (confirm('Are you sure?')) f.reset(); }
+  function del() { if (confirm('Are you sure?')) fetch('/api/customers/current', { method: 'DELETE' }); }
+  function saveAndNew() { f.requestSubmit(); }
+</script>
+</body>
+</html>
